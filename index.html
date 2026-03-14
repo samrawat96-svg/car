@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Exotic · Luxury Car Rental · San Diego</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="ld-name" id="ldName">Velocity</div>
+    <div class="ld-track"><div class="ld-fill" id="ldFill"></div></div>
+    <div class="ld-num" id="ldNum">0%</div>
+</div>
+
+<!-- MOBILE NAV -->
+<div id="mob">
+    <a href="#fleet" onclick="closeMob()">Fleet</a>
+    <a href="#experience" onclick="closeMob()">Experience</a>
+    <a href="#about" onclick="closeMob()">About</a>
+    <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+    <a class="nav-logo" href="#home">Velocity <span>Exotic</span></a>
+    <ul class="nav-menu">
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Book Now</a>
+    <div class="ham" id="ham" onclick="toggleMob()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-ov1"></div>
+    <div class="hero-ov2"></div>
+    <div class="hero-wrap">
+        <div class="hero-tag" id="hTag">
+            <div class="hero-tag-line"></div>
+            <span>San Diego · Luxury Car Rental</span>
+        </div>
+        <h1 class="hero-h" id="hH">Drive the<br><em>Extraordinary</em></h1>
+        <p class="hero-sub" id="hSub">From Lamborghini to Rolls-Royce — curated exotic vehicles with concierge delivery across San Diego.</p>
+
+        <!-- ── COMPACT BOOKING FORM ── -->
+        <div class="book" id="bookForm">
+            <div class="book-sale">
+                <div class="sale-badge">
+                    <span>SPRING SALE</span>
+                    <span>45% OFF</span>
+                </div>
+                <div class="seen">
+                    <span class="seen-lbl">As seen on</span>
+                    <div class="seen-logos">
+                        <span>Forbes</span><span>Robb Report</span><span>CNN</span>
+                    </div>
+                </div>
+            </div>
+            <div class="book-fields">
+                <div class="bf">
+                    <label class="bf-lbl">Pick-up Location</label>
+                    <select class="bf-sel" id="bLoc">
+                        <option value="" disabled selected>Select location</option>
+                        <option>San Diego International Airport</option>
+                        <option>Gaslamp Quarter, Downtown</option>
+                        <option>La Jolla</option>
+                        <option>Coronado Island</option>
+                        <option>Del Mar</option>
+                        <option>Mission Beach</option>
+                        <option>Hotel Delivery (Concierge)</option>
+                    </select>
+                </div>
+                <div class="bf">
+                    <label class="bf-lbl">Pick-up Date</label>
+                    <input class="bf-date" type="date" id="bFrom">
+                </div>
+                <div class="bf">
+                    <label class="bf-lbl">Drop-off Date</label>
+                    <input class="bf-date" type="date" id="bTo">
+                </div>
+                <div class="bf">
+                    <label class="bf-lbl">Vehicle Class</label>
+                    <select class="bf-sel" id="bCat">
+                        <option value="" disabled selected>Any class</option>
+                        <option>Supercar</option>
+                        <option>Luxury Sedan</option>
+                        <option>Convertible</option>
+                        <option>Luxury SUV</option>
+                        <option>Sports Car</option>
+                        <option>Electric</option>
+                        <option>Executive</option>
+                    </select>
+                </div>
+                <button class="book-btn" onclick="doSearch()">Search</button>
+            </div>
+            <div class="book-perks">
+                <div class="book-perk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free cancellation</div>
+                <div class="book-perk"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Fully insured</div>
+                <div class="book-perk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>24/7 support</div>
+                <div class="book-perk"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Concierge delivery</div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-hint"><span class="scroll-hint-txt">Scroll</span><div class="scroll-hint-bar"></div></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-track">
+        <div class="ti"><div class="ti-dot"></div><span>Lamborghini Aventador</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Ferrari 488 Spider</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>McLaren 720S</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Rolls-Royce Ghost</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Bentley Continental GT</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Mercedes G63 AMG</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Porsche 911 Turbo S</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Aston Martin Vantage</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Lamborghini Aventador</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Ferrari 488 Spider</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>McLaren 720S</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Rolls-Royce Ghost</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Bentley Continental GT</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Mercedes G63 AMG</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Porsche 911 Turbo S</span></div>
+        <div class="ti"><div class="ti-dot"></div><span>Aston Martin Vantage</span></div>
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stats-grid">
+        <div class="stat"><span class="stat-n" data-target="24">0</span><span class="stat-l">Exotic Vehicles</span></div>
+        <div class="stat"><span class="stat-n" data-target="8">0</span><span class="stat-l">Years Experience</span></div>
+        <div class="stat"><span class="stat-n" data-target="2400">0</span><span class="stat-l">Drives Delivered</span></div>
+        <div class="stat"><span class="stat-n" data-target="98">0</span><span class="stat-l">% Satisfaction</span></div>
+    </div>
+</div>
+
+<!-- ═══════════ FLEET ═══════════ -->
+<section class="sec" id="fleet">
+    <div class="sec-in">
+        <div class="fleet-hdr reveal">
+            <div>
+                <div class="eyebrow"><div class="eyebrow-line"></div><span>Our Collection</span></div>
+                <h2 class="sec-h">The <em>Fleet</em></h2>
+            </div>
+            <div class="filters">
+                <button class="flt on" onclick="filter(this,'all')">All</button>
+                <button class="flt" onclick="filter(this,'super')">Supercars</button>
+                <button class="flt" onclick="filter(this,'luxury')">Luxury</button>
+                <button class="flt" onclick="filter(this,'suv')">SUV</button>
+                <button class="flt" onclick="filter(this,'sport')">Sports</button>
+                <button class="flt" onclick="filter(this,'convert')">Convertible</button>
+            </div>
+        </div>
+        <div class="fleet-grid" id="fleetGrid">
+
+            <div class="card reveal" data-cat="super">
+                <div class="card-img"><img src="https://billeder.bilinfo.net/bilinfo/5d0fdd64-745e-41dc-8286-fbf7a3d5ab8b.jpeg" alt="Lamborghini" loading="lazy"><div class="card-shade"></div><div class="card-cat">Supercar</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">Lamborghini</div><div class="card-name">Aventador LP780</div><div class="card-specs"><div class="cs"><div class="cs-v">780</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">2.9s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">355</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$2,500<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+            <div class="card reveal" data-cat="super">
+                <div class="card-img"><img src="https://www.alainclass.com/wp-content/uploads/2016/10/1170-1-1.jpg" alt="Ferrari" loading="lazy"><div class="card-shade"></div><div class="card-cat">Supercar</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">Ferrari</div><div class="card-name">488 GTB Spider</div><div class="card-specs"><div class="cs"><div class="cs-v">660</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">3.0s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">325</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$1,800<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+            <div class="card reveal" data-cat="super">
+                <div class="card-img"><img src="https://www.charlottemclaren.com/wp-content/uploads/2019/01/720s-spider.jpg" alt="McLaren" loading="lazy"><div class="card-shade"></div><div class="card-cat">Supercar</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">McLaren</div><div class="card-name">720S Spider</div><div class="card-specs"><div class="cs"><div class="cs-v">720</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">2.8s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">341</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$2,000<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+            <div class="card reveal" data-cat="luxury">
+                <div class="card-img"><img src="https://mediapool.bmwgroup.com/cache/P9/202410/P90572193/P90572193-rolls-royce-ghost-series-ii-1999px.jpg" alt="Rolls-Royce" loading="lazy"><div class="card-shade"></div><div class="card-cat">Luxury</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">Rolls-Royce</div><div class="card-name">Ghost Series II</div><div class="card-specs"><div class="cs"><div class="cs-v">571</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">4.8s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">250</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$1,500<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+            <div class="card reveal" data-cat="luxury convert">
+                <div class="card-img"><img src="https://stimg.cardekho.com/images/carexteriorimages/930x620/Bentley/Continental/10473/1769060132454/front-left-side-47.jpg" alt="Bentley" loading="lazy"><div class="card-shade"></div><div class="card-cat">Luxury</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">Bentley</div><div class="card-name">Continental GT</div><div class="card-specs"><div class="cs"><div class="cs-v">542</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">3.6s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">318</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$1,200<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+            <div class="card reveal" data-cat="suv">
+                <div class="card-img"><img src="https://static0.carbuzzimages.com/wordpress/wp-content/uploads/2024/03/cropped-24c0078_013.jpg" alt="G63" loading="lazy"><div class="card-shade"></div><div class="card-cat">Luxury SUV</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">Mercedes-AMG</div><div class="card-name">G 63 AMG</div><div class="card-specs"><div class="cs"><div class="cs-v">585</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">4.5s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">220</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$800<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+            <div class="card reveal" data-cat="sport">
+                <div class="card-img"><img src="https://images.ctfassets.net/uaddx06iwzdz/6EH82nyQMGGCs2uBJuoJAU/aa3089f759d2e24bbc69779e32d9f8ba/Porsche_911_Turbo_S_Frontansicht.jpeg" alt="Porsche" loading="lazy"><div class="card-shade"></div><div class="card-cat">Sports</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">Porsche</div><div class="card-name">911 Turbo S</div><div class="card-specs"><div class="cs"><div class="cs-v">650</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">2.7s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">330</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$1,400<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+            <div class="card reveal" data-cat="convert sport">
+                <div class="card-img"><img src="https://images.carexpert.com.au/resize/3000/-/app/uploads/2022/08/V12-Vantage-Roadster_03.jpg" alt="Aston Martin" loading="lazy"><div class="card-shade"></div><div class="card-cat">Convertible</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">Aston Martin</div><div class="card-name">Vantage Roadster</div><div class="card-specs"><div class="cs"><div class="cs-v">503</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">3.7s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">306</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$1,100<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+            <div class="card reveal" data-cat="suv luxury">
+                <div class="card-img"><img src="https://media.cdn-jaguarlandrover.com/api/v2/images/103991/w/1600/h/900.jpg" alt="Range Rover" loading="lazy"><div class="card-shade"></div><div class="card-cat">Luxury SUV</div><div class="card-avail"><div class="avail-dot"></div><span class="avail-txt">Available</span></div></div>
+                <div class="card-body"><div class="card-brand">Land Rover</div><div class="card-name">Range Rover SV</div><div class="card-specs"><div class="cs"><div class="cs-v">530</div><div class="cs-l">HP</div></div><div class="cs"><div class="cs-v">5.1s</div><div class="cs-l">0–100</div></div><div class="cs"><div class="cs-v">250</div><div class="cs-l">km/h</div></div></div><div class="card-foot"><div class="card-price">$950<small>/day</small></div><button class="card-btn" onclick="scrollTo('#contact')">Reserve</button></div></div>
+            </div>
+
+        </div>
+        <div style="text-align:center;margin-top:44px">
+            <a href="#contact" class="btn-o reveal">View All 24 Vehicles</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ BRAND STORY ═══════════ -->
+<section class="sec story" id="about">
+    <div class="sec-in">
+        <div class="story-grid">
+            <div class="story-img-wrap reveal from-left">
+                <img src="https://billeder.bilinfo.net/bilinfo/196d4325-582f-41ca-8287-faf1f676433b.jpeg" alt="Velocity Story">
+                <div class="story-img-border"></div>
+            </div>
+            <div class="reveal from-right">
+                <div class="eyebrow"><div class="eyebrow-line"></div><span>Our Philosophy</span></div>
+                <h2 class="sec-h" style="margin-bottom:0">Luxury Driving<br><em>Redefined</em></h2>
+                <div class="story-body">
+                    <p>At Velocity Exotic Car Rental, we believe driving should be more than transportation. It should be an experience that awakens all your senses.</p>
+                    <p>Our curated fleet features the world's most prestigious vehicles — maintained to perfection and delivered with concierge service to your hotel, airport, or private residence.</p>
+                    <p>This is luxury without compromise.</p>
+                </div>
+                <a href="#fleet" class="btn-g">Discover Our Fleet</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ FEATURED AVENTADOR ═══════════ -->
+<section class="sec featured">
+    <div class="sec-in">
+        <div class="eyebrow reveal" style="justify-content:center"><div class="eyebrow-line"></div><span>Featured Experience</span><div class="eyebrow-line"></div></div>
+        <h2 class="sec-h reveal" style="text-align:center;margin-bottom:44px">Lamborghini <em>Aventador</em></h2>
+        <div class="feat-grid">
+            <div class="reveal from-left">
+                <img class="feat-main" id="featMain" src="https://billeder.bilinfo.net/bilinfo/5d0fdd64-745e-41dc-8286-fbf7a3d5ab8b.jpeg" alt="Aventador">
+                <div class="feat-thumbs">
+                    <img class="feat-thumb on" src="https://billeder.bilinfo.net/bilinfo/5d0fdd64-745e-41dc-8286-fbf7a3d5ab8b.jpeg" onclick="swapImg(this)" loading="lazy">
+                    <img class="feat-thumb" src="https://billeder.bilinfo.net/bilinfo/196d4325-582f-41ca-8287-faf1f676433b.jpeg" onclick="swapImg(this)" loading="lazy">
+                    <img class="feat-thumb" src="https://billeder.bilinfo.net/bilinfo/98032b5d-8521-45f1-86b0-a5d3f06d6555.jpeg" onclick="swapImg(this)" loading="lazy">
+                    <img class="feat-thumb" src="https://billeder.bilinfo.net/bilinfo/f54a66ae-e0b4-41d6-b47b-bee22a2fd6cd.jpeg" onclick="swapImg(this)" loading="lazy">
+                    <img class="feat-thumb" src="https://billeder.bilinfo.net/bilinfo/057849e7-a651-4a64-9d93-b4f395154916.jpeg" onclick="swapImg(this)" loading="lazy">
+                    <img class="feat-thumb" src="https://billeder.bilinfo.net/bilinfo/6790302a-9bab-4136-9695-2c7ef5341023.jpeg" onclick="swapImg(this)" loading="lazy">
+                    <img class="feat-thumb" src="https://billeder.bilinfo.net/bilinfo/42bc76b0-1c74-4902-b6fc-9128b6d0b635.jpeg" onclick="swapImg(this)" loading="lazy">
+                    <img class="feat-thumb" src="https://billeder.bilinfo.net/bilinfo/7de92c25-e577-4605-ace3-4708a73d936b.jpeg" onclick="swapImg(this)" loading="lazy">
+                </div>
+                <p class="feat-quote">"The Ultimae represents the pinnacle of Lamborghini's naturally-aspirated V12 — the last of its kind, and the most visceral driving experience money can buy."</p>
+            </div>
+            <div class="reveal from-right">
+                <div class="spec-card">
+                    <div class="spec-lbl">Technical Specifications</div>
+                    <div class="spec-row"><span class="spec-k">Engine</span><span class="spec-v">6.5L <small>V12</small></span></div>
+                    <div class="spec-row"><span class="spec-k">Power</span><span class="spec-v">780 <small>hp</small></span></div>
+                    <div class="spec-row"><span class="spec-k">0–100 km/h</span><span class="spec-v">2.9 <small>sec</small></span></div>
+                    <div class="spec-row"><span class="spec-k">Top Speed</span><span class="spec-v">355 <small>km/h</small></span></div>
+                    <div class="spec-row"><span class="spec-k">Drive</span><span class="spec-v">AWD</span></div>
+                    <div class="spec-row"><span class="spec-k">Year</span><span class="spec-v">2022</span></div>
+                    <div class="spec-price">
+                        <div class="spec-from">Starting from</div>
+                        <div class="spec-amt">$2,500 <small>/day</small></div>
+                    </div>
+                    <div class="spec-hi">
+                        <div class="spec-hi-item">Blu Arione Matt Exterior</div>
+                        <div class="spec-hi-item">Full Carbon Fiber Interior</div>
+                        <div class="spec-hi-item">Nireo Forged Bronze Wheels</div>
+                        <div class="spec-hi-item">Concierge delivery available</div>
+                    </div>
+                    <a href="#contact" class="btn-g" style="display:block;text-align:center;margin-top:22px;padding:14px">Reserve This Car</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ EXPERIENCE ═══════════ -->
+<section class="exp sec" id="experience">
+    <div class="exp-bg" id="expBg"></div>
+    <div class="exp-ov"></div>
+    <div class="sec-in" style="position:relative;z-index:2;width:100%">
+        <div class="exp-content">
+            <div class="eyebrow reveal from-left"><div class="eyebrow-line"></div><span>San Diego Experience</span></div>
+            <h2 class="sec-h reveal from-left" style="margin-bottom:0">Made For<br><em>Luxury</em> Driving</h2>
+            <ul class="exp-list reveal from-left">
+                <li>Cruise the Pacific Coast Highway at golden hour</li>
+                <li>Arrive in La Jolla in unmatched style</li>
+                <li>Turn heads through the Gaslamp Quarter</li>
+                <li>Explore Coronado Island in pure opulence</li>
+                <li>Race the sunset on Sunset Cliffs</li>
+            </ul>
+            <p class="exp-quote reveal from-left">"Your experience begins the moment the engine starts."</p>
+            <a href="#contact" class="btn-g reveal from-left">Start Your Experience</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ WHY US ═══════════ -->
+<section class="sec" style="padding-bottom:0">
+    <div class="sec-in">
+        <div class="eyebrow reveal" style="justify-content:center"><div class="eyebrow-line"></div><span>Why Velocity</span><div class="eyebrow-line"></div></div>
+        <h2 class="sec-h reveal" style="text-align:center;margin-bottom:56px">Excellence in <em>Every Detail</em></h2>
+    </div>
+    <div class="why-grid">
+        <div class="why-card reveal"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="why-t">Concierge Delivery</div><div class="why-d">Your vehicle delivered to your hotel, airport, or private residence. We come to you — anywhere in San Diego.</div></div>
+        <div class="why-card reveal"><div class="why-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="why-t">Elite Fleet Only</div><div class="why-d">We curate only the world's most prestigious vehicles. Every car represents the pinnacle of automotive engineering.</div></div>
+        <div class="why-card reveal"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="why-t">Perfect Condition</div><div class="why-d">Every vehicle is inspected, detailed, and maintained to manufacturer standards before every single rental.</div></div>
+        <div class="why-card reveal"><div class="why-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="why-t">Flexible Rentals</div><div class="why-d">Hourly, daily, weekend, or weekly — we structure every rental around your life and timeline.</div></div>
+    </div>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section class="sec how-bg">
+    <div class="sec-in">
+        <div class="eyebrow reveal" style="justify-content:center"><div class="eyebrow-line"></div><span>The Process</span><div class="eyebrow-line"></div></div>
+        <h2 class="sec-h reveal" style="text-align:center;margin-bottom:68px">How It <em>Works</em></h2>
+        <div class="how-grid">
+            <div class="how-step reveal"><div class="how-num">01</div><div class="how-t">Choose Your Car</div><div class="how-d">Browse our curated collection of exotic vehicles. Filter by style, power, or occasion to find your perfect match.</div></div>
+            <div class="how-step reveal"><div class="how-num">02</div><div class="how-t">Book Your Dates</div><div class="how-d">Complete your reservation in seconds. Flexible dates, transparent pricing, and zero hidden fees.</div></div>
+            <div class="how-step reveal"><div class="how-num">03</div><div class="how-t">Drive the Dream</div><div class="how-d">Pick up at our San Diego showroom or enjoy white-glove concierge delivery directly to your location.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="sec">
+    <div class="sec-in">
+        <div class="eyebrow reveal" style="justify-content:center"><div class="eyebrow-line"></div><span>Client Stories</span><div class="eyebrow-line"></div></div>
+        <h2 class="sec-h reveal" style="text-align:center;margin-bottom:52px">What Our <em>Clients</em> Say</h2>
+        <div class="testi-grid">
+            <div class="testi reveal"><span class="testi-q">"</span><p class="testi-txt">The Lamborghini Aventador made our wedding weekend completely unforgettable. Concierge delivery to the hotel was seamless — absolute perfection.</p><div class="testi-author"><div class="testi-av">J</div><div><div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div><div class="testi-name">James R.</div><div class="testi-role">Wedding · Coronado</div></div></div></div>
+            <div class="testi reveal"><span class="testi-q">"</span><p class="testi-txt">Rented the McLaren for a PCH weekend drive. Words cannot describe the experience. Velocity's service is world-class — I'll never rent anywhere else.</p><div class="testi-author"><div class="testi-av">S</div><div><div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div><div class="testi-name">Sarah M.</div><div class="testi-role">Weekend Drive · La Jolla</div></div></div></div>
+            <div class="testi reveal"><span class="testi-q">"</span><p class="testi-txt">Booked the Rolls-Royce for a corporate event. Our clients were completely blown away. Velocity delivered on every promise — and then some.</p><div class="testi-author"><div class="testi-av">D</div><div><div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div><div class="testi-name">David K.</div><div class="testi-role">Corporate Event · San Diego</div></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="cta">
+    <div class="cta-bg" id="ctaBg"></div>
+    <div class="cta-ov"></div>
+    <div class="cta-in sec-in">
+        <div class="eyebrow reveal" style="justify-content:center;margin-bottom:18px"><div class="eyebrow-line"></div><span>Begin Your Journey</span><div class="eyebrow-line"></div></div>
+        <h2 class="cta-h reveal">Your Dream<br><em>Drive Awaits</em></h2>
+        <p class="cta-sub reveal">Choose your car and experience San Diego like never before. Every road becomes extraordinary behind the right wheel.</p>
+        <div class="cta-btns reveal">
+            <a href="#fleet" class="btn-g">Browse Fleet</a>
+            <a href="#contact" class="btn-o">Book Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- MAP -->
+<div class="map-strip">
+    <div class="map-grid"></div>
+    <div class="map-content">
+        <div class="map-pin"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="map-addr">9400 Activity Rd G</div>
+        <div class="map-city">San Diego, CA 92126 · United States</div>
+        <a href="https://maps.google.com/?q=9400+Activity+Rd+G+San+Diego+CA" target="_blank" class="btn-o" style="margin-top:14px;font-size:9px;letter-spacing:.28em;padding:11px 24px">Open in Google Maps</a>
+    </div>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section class="sec" id="contact">
+    <div class="sec-in">
+        <div class="eyebrow reveal"><div class="eyebrow-line"></div><span>Get In Touch</span></div>
+        <h2 class="sec-h reveal" style="margin-bottom:52px">Reserve Your <em>Experience</em></h2>
+        <div class="contact-grid">
+            <div>
+                <div class="c-detail reveal from-left"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="c-lbl">Location</div><div class="c-val">9400 Activity Rd G<br>San Diego, CA 92126</div></div></div>
+                <div class="c-detail reveal from-left"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.1 19.79 19.79 0 011.64 2.51 2 2 0 013.6.33h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 7.91a16 16 0 006.16 6.16l.91-.91a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="c-lbl">Phone</div><div class="c-val">+1 (858) 555-2486</div></div></div>
+                <div class="c-detail reveal from-left"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="c-lbl">Email</div><div class="c-val">reservations@velocityexotics.com</div></div></div>
+                <div class="c-detail reveal from-left"><div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="c-lbl">Hours</div><div class="c-val">Monday – Sunday · 9 AM – 9 PM</div></div></div>
+            </div>
+            <div class="reveal from-right">
+                <div class="f-row"><div class="f-grp"><label class="f-lbl">Full Name</label><input class="f-in" type="text" placeholder="Your name"></div><div class="f-grp"><label class="f-lbl">Email</label><input class="f-in" type="email" placeholder="your@email.com"></div></div>
+                <div class="f-row"><div class="f-grp"><label class="f-lbl">Phone</label><input class="f-in" type="tel" placeholder="+1 (000) 000-0000"></div><div class="f-grp"><label class="f-lbl">Desired Vehicle</label><input class="f-in" type="text" placeholder="e.g. Lamborghini Aventador"></div></div>
+                <div class="f-row"><div class="f-grp"><label class="f-lbl">Start Date</label><input class="f-in" type="date"></div><div class="f-grp"><label class="f-lbl">End Date</label><input class="f-in" type="date"></div></div>
+                <div class="f-grp"><label class="f-lbl">Message</label><textarea class="f-ta" placeholder="Special requests, delivery address, occasion…"></textarea></div>
+                <button class="btn-g" style="width:100%;padding:16px;font-size:10px;letter-spacing:.3em;border:none;cursor:pointer" id="submitBtn" onclick="submitForm()">Send Reservation Request</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="ft-grid">
+        <div>
+            <span class="ft-logo">Velocity</span>
+            <p class="ft-desc">Luxury and exotic car rentals in San Diego. Extraordinary driving experiences delivered with world-class concierge service since 2018.</p>
+            <div class="ft-socials">
+                <a class="ft-soc" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+                <a class="ft-soc" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                <a class="ft-soc" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg></a>
+            </div>
+        </div>
+        <div><div class="ft-h">Navigation</div><ul class="ft-links"><li><a href="#home">Home</a></li><li><a href="#fleet">Fleet</a></li><li><a href="#experience">Experience</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+        <div><div class="ft-h">Services</div><ul class="ft-links"><li><a href="#">Luxury Rentals</a></li><li><a href="#">Event Rentals</a></li><li><a href="#">Wedding Cars</a></li><li><a href="#">Corporate</a></li><li><a href="#">Concierge</a></li></ul></div>
+        <div><div class="ft-h">Contact</div><div class="ft-ci">9400 Activity Rd G<br>San Diego, CA 92126</div><div class="ft-ci">+1 (858) 555-2486</div><div class="ft-ci">reservations@velocityexotics.com</div><div class="ft-ci" style="margin-top:8px">Mon – Sun · 9 AM – 9 PM</div></div>
+    </div>
+    <div class="ft-bottom">
+        <div class="ft-copy">© 2026 Velocity Exotic Car Rental · San Diego, CA</div>
+        <div class="ft-copy">Lamborghini · Ferrari · McLaren · Rolls-Royce · Bentley · Porsche</div>
+    </div>
+</footer>
+
+<!-- External JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
